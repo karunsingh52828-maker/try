@@ -1,0 +1,368 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FOR MY PASINDITA AURAT 💞</title>
+
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: radial-gradient(circle at bottom, #1a0000, #000);
+    color: #fff;
+    font-family: "Poppins", sans-serif;
+    text-align: center;
+  }
+  h1 {
+    font-size: 2rem;
+    margin-top: 20px;
+    animation: fadeIn 2s ease-in-out;
+  }
+  .lyrics {
+    font-size: 2rem;
+    animation: zoomInOut 3s ease-in-out forwards;
+    text-shadow: 2px 2px 10px #ff0059;
+  }
+  #lyricsContainer {
+    position: absolute;
+    bottom: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  @keyframes zoomInOut {
+    0% { transform: scale(0.5); opacity: 0; }
+    30% { transform: scale(1.2); opacity: 1; }
+    70% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0.5); opacity: 0; }
+  }
+
+  /* Flash photo styling */
+  .flash-photo {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 260px;
+    height: auto;
+    border-radius: 20px;
+    opacity: 1;
+    transition: opacity 2s ease-out;
+    z-index: 9999;
+    box-shadow: 0px 0px 40px rgba(255,0,100,0.7);
+  }
+
+  .smoke {
+    position: absolute;
+    bottom: 0;
+    width: 30px;
+    height: 30px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+    animation: rise 5s linear infinite;
+  }
+  @keyframes rise {
+    0% { transform: translateY(0) scale(1); opacity: 0.8; }
+    100% { transform: translateY(-600px) scale(2); opacity: 0; }
+  }
+
+  #loveSection, #breakupSection, #finalQuestion, #goodbyeSection {
+    display: none;
+    margin-top: 20px;
+  }
+  button {
+    background-color: #ff0059;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  button:hover {
+    transform: scale(1.1);
+  }
+  #noBtn {
+    position: absolute;
+  }
+
+  .breakup-text {
+    font-size: 3rem;
+    text-shadow: 3px 3px 20px red;
+    animation: pulseZoom 2s ease-in-out forwards;
+  }
+  @keyframes pulseZoom {
+    0% { transform: scale(0.5); opacity: 0; color: #fff; }
+    30% { transform: scale(1.3); opacity: 1; color: red; }
+    100% { transform: scale(1); opacity: 0.8; color: #ff6699; }
+  }
+
+  @keyframes bgPulse {
+    0%, 100% { background: radial-gradient(circle at bottom, #1a0000, #000); }
+    50% { background: radial-gradient(circle at center, #660000, #000); }
+  }
+  .bg-pulse {
+    animation: bgPulse 3s infinite;
+  }
+
+  #videoContainer {
+    display: none;
+    position: fixed;
+    top:0; left:0; width: 100%; height: 100%;
+    background: black;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+  #myVideo {
+    max-width: 90%;
+    max-height: 90%;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>💖 FOR MY PASINDITA AURAT 💖</h1>
+<h1>beedi lelo babe🚬</h1>
+
+<audio id="beedi" src="beedi.mp3" autoplay></audio>
+<audio id="chikni" src="chikni.mp3"></audio>
+<audio id="kudiyonSong" src="cha.mp3"></audio>
+
+<div id="lyricsContainer"></div>
+<div id="smokeContainer"></div>
+
+<div id="loveSection">
+  <h2>Do you want to know why I love you? 💞</h2>
+  <button id="yesBtn">Yes 💖</button>
+  <button id="noBtn">No 😏</button>
+</div>
+
+<div id="breakupSection">
+  <h2>WILL YOU COMEBACK? 💔</h2>
+  <button id="yesBreakup">Yes 😢</button>
+  <button id="noBreakup" style="display:none;">No ❤️</button>
+</div>
+
+<div id="videoContainer">
+  <video id="myVideo" controls>
+    <source src="yes.mp4" type="video/mp4" />
+  </video>
+</div>
+
+<div id="finalQuestion">
+  <h2>waat to see what i learned from you </h2>
+  <button id="finalYes">Yes</button>
+  <button id="finalNo">No</button>
+</div>
+
+<div id="goodbyeSection">
+  <h2>Thank you! Take care ❤️</h2>
+</div>
+
+<script>
+/* FLASH PHOTO FUNCTION */
+function showFlashPhoto() {
+  const img = document.createElement("img");
+  img.src = "monkey.jpg"; // <-- replace this with your own image
+  img.classList.add("flash-photo");
+  document.body.appendChild(img);
+
+  setTimeout(() => { img.style.opacity = "0"; }, 100);
+  setTimeout(() => { img.remove(); }, 2100);
+}
+
+const beediLyrics = [
+  { time: 19, text: "ना गिलाफ~~ 😜" },
+  { time: 23, text: "ना लिहाफ~~ 😆" },
+  { time: 27, text: "ना गिलाफ, ना लिहाफ 💫" },
+  { time: 30, text: "ठंडी हवा भी खिलाफ ससुरी~ ही-ही-ही 😝", action: showFlashPhoto },
+  { time: 35, text: "ना गिलाफ, ना लिहाफ 💫" },
+  { time: 37, text: "ठंडी हवा भी खिलाफ ससुरी~ ही-ही-ही 😝" },
+  { time: 46, text: "हो इतनी सर्दी है 🥶" },
+  { time: 47, text: "किसी का लिहाफ लेही ले~ये~ये 😏" },
+  { time: 52, text: "जा पड़ोसी के चूल्हे से आग लेही ले 🔥" },
+  { time: 61, text: "हाँ~ बीड़ी जलइले~ जिगर से पिया~ 😍" },
+  { time: 70, text: "जिगर मा बड़ी आग है 🔥🔥" }
+];
+
+const chikniLyrics = [
+  { time: 0, text: "जंगल में आज मंगल करूँगी 🔥" },
+  { time: 4, text: "भूखे शेरों से खेलूँगी मैं 💃" },
+  { time: 8, text: "मक्खन जैसी हथेली पे जलते अंगारे ले लूँगी मैं 🔥" },
+  { time: 13, text: "हाए गहरे पानी की मछली हूँ राजा 🐠" },
+  { time: 17, text: "तेरी नज़रों की लहरों से हार के आज डूबी हूँ मैं 💞" },
+  { time: 22, text: "जानलेवा जलवा है, देखने में हलवा है 😉" },
+  { time: 27, text: "प्यार से परोस दूँगी, तोड़ ले ज़रा 😍" },
+  { time: 31, text: "ये तो ट्रेलर है, पूरी फिल्म दिखाने आई 💃" },
+  { time: 36, text: "हुस्न की तीली से बीड़ी चिलम जलाने आई 🔥" },
+  { time: 41, text: "आई चिकनी चमेली छुप के अकेली पव्वा चढ़ाके आई 😍" }
+];
+
+const kudiyonLyrics = [
+  { time: 0, text: "Kudiyon ka nasha pyare" },
+  { time: 5, text: "Nasha sab se nasheela hai" },
+  { time: 10, text: "Jise dekho yahaan woh" },
+  { time: 15, text: "Husn ki baarish me geela hai" },
+  { time: 20, text: "Ishak ke naam pe karte" },
+  { time: 25, text: "Sabhi ab raas leela hai" },
+  { time: 30, text: "Main karoon toh saala" },
+  { time: 35, text: "Character dheela hai" },
+  { time: 40, text: "Ho main karoon toh saala" },
+  { time: 45, text: "character dheela hai" }
+];
+
+const beedi = document.getElementById("beedi");
+const chikni = document.getElementById("chikni");
+const kudiyonSong = document.getElementById("kudiyonSong");
+
+const container = document.getElementById("lyricsContainer");
+const smokeContainer = document.getElementById("smokeContainer");
+
+const loveSection = document.getElementById("loveSection");
+const breakupSection = document.getElementById("breakupSection");
+const finalQuestion = document.getElementById("finalQuestion");
+const goodbyeSection = document.getElementById("goodbyeSection");
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const yesBreakupBtn = document.getElementById("yesBreakup");
+const noBreakupBtn = document.getElementById("noBreakup");
+
+const finalYes = document.getElementById("finalYes");
+const finalNo = document.getElementById("finalNo");
+
+const videoContainer = document.getElementById("videoContainer");
+const myVideo = document.getElementById("myVideo");
+
+setInterval(() => {
+  const smoke = document.createElement("div");
+  smoke.classList.add("smoke");
+  smoke.style.left = `${Math.random() * 100}%`;
+  smokeContainer.appendChild(smoke);
+  setTimeout(() => smoke.remove(), 5000);
+}, 800);
+
+function showLyric(text) {
+  const line = document.createElement("div");
+  line.classList.add("lyrics");
+  line.textContent = text;
+  container.appendChild(line);
+
+  setTimeout(() => line.remove(), 3000);
+}
+
+function playLyrics(audio, lyrics, onFinish) {
+  audio.currentTime = 0;
+  lyrics.forEach(l => l.shown = false);
+
+  function timeUpdateHandler() {
+    const current = audio.currentTime;
+    lyrics.forEach(l => {
+      if (!l.shown && current >= l.time) {
+        showLyric(l.text);
+        if (l.action) l.action(); // <-- trigger flash photo
+        l.shown = true;
+      }
+    });
+  }
+
+  audio.addEventListener("timeupdate", timeUpdateHandler);
+
+  function endedHandler() {
+    audio.removeEventListener("timeupdate", timeUpdateHandler);
+    audio.removeEventListener("ended", endedHandler);
+    if (onFinish) onFinish();
+  }
+
+  audio.addEventListener("ended", endedHandler);
+
+  audio.play();
+}
+
+playLyrics(beedi, beediLyrics, () => {
+  loveSection.style.display = "block";
+});
+
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+  noBtn.style.position = "fixed";
+  noBtn.style.left = `${x}px`;
+  noBtn.style.top = `${y}px`;
+});
+
+yesBtn.addEventListener("click", () => {
+  loveSection.style.display = "none";
+  container.innerHTML = "";
+  playLyrics(chikni, chikniLyrics, () => {
+    breakupSection.style.display = "block";
+    noBreakupBtn.style.display = "none";
+  });
+});
+
+yesBreakupBtn.addEventListener("click", () => {
+  breakupSection.style.display = "none";
+  document.body.classList.add("bg-pulse");
+
+  noBreakupBtn.style.display = "ye";
+
+  const messages = ["FIR SE SOCH 😠", "ACCHA 😤", "ITNA BURA HU MAI 😢", "JNL ❤️"];
+  let delay = 0;
+  messages.forEach((msg, i) => {
+    setTimeout(() => {
+      const text = document.createElement("div");
+      text.classList.add("breakup-text");
+      text.textContent = msg;
+      text.style.position = "absolute";
+      text.style.top = "40%";
+      text.style.left = "50%";
+      text.style.transform = "translate(-50%, -50%)";
+      document.body.appendChild(text);
+      setTimeout(() => text.remove(), 2000);
+
+      if (i === messages.length - 1) {
+        setTimeout(() => {
+          breakupSection.style.display = "block";
+          noBreakupBtn.style.display = "inline-block";
+          document.body.classList.remove("bg-pulse");
+        }, 2000);
+      }
+    }, delay);
+    delay += 2000;
+  });
+});
+
+noBreakupBtn.addEventListener("click", () => {
+  breakupSection.style.display = "none";
+  videoContainer.style.display = "flex";
+  myVideo.play();
+
+  beedi.pause();
+  chikni.pause();
+});
+
+myVideo.addEventListener("ended", () => {
+  videoContainer.style.display = "none";
+  finalQuestion.style.display = "block";
+});
+
+finalYes.addEventListener("click", () => {
+  finalQuestion.style.display = "none";
+  container.innerHTML = "";
+  playLyrics(kudiyonSong, kudiyonLyrics, () => {
+    goodbyeSection.style.display = "block";
+  });
+});
+
+finalNo.addEventListener("click", () => {
+  finalQuestion.style.display = "none";
+  goodbyeSection.style.display = "block";
+});
+
+</script>
+</body>
+</html>
